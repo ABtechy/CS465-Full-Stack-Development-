@@ -1,5 +1,7 @@
 <div>
-  <button (click)="addTrip()" class="btn btn-info">
+  <button *ngIf="isLoggedIn()"
+  (click)="addTrip()"
+   class="btn btn-info">
     Add Trip
   </button>
 </div>

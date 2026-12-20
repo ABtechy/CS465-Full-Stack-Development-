@@ -7,7 +7,7 @@ import { Authentication } from '../services/authentication';
 @Injectable() 
 export class JwtInterceptor implements HttpInterceptor {
   constructor( 
-private authenticationService: AuthenticationService 
+private authentication: Authentication
 ) {}
 
 intercept(request: HttpRequest<any>, next: HttpHandler):  
@@ -23,8 +23,8 @@ var isAuthAPI: boolean;
       isAuthAPI = false; 
     } 
  
-    if(this.authenticationService.isLoggedIn() && !isAuthAPI) { 
-      let token = this.authenticationService.getToken(); 
+    if(this.authentication.isLoggedIn() && !isAuthAPI) { 
+      let token = this.authentication.getToken(); 
       // console.log(token); 
       const authReq = request.clone({ 
         setHeaders: { 
